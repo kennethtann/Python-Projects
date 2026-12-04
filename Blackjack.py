@@ -1,5 +1,10 @@
 import random
-from replit import clear
+import os
+
+
+def clear():
+    """Clear the terminal on Windows, macOS and Linux."""
+    os.system("cls" if os.name == "nt" else "clear")
 
 logo = """
 .------.            _     _            _    _            _    
