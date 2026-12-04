@@ -1,5 +1,9 @@
 #Password Generator Project
 import random
+
+# SystemRandom draws from the operating system's secure random source,
+# which is what passwords need (the default generator is predictable).
+rng = random.SystemRandom()
 letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
 numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 symbols = ['!', '#', '$', '%', '&', '(', ')', '*', '+']
@@ -14,16 +18,16 @@ nr_numbers = int(input(f"How many numbers would you like?\n"))
 password_list = []
 
 for char in range(1, nr_letters + 1):
-  password_list.append(random.choice(letters))
+  password_list.append(rng.choice(letters))
 
 for char in range(1, nr_symbols + 1):
-  password_list += random.choice(symbols)
+  password_list += rng.choice(symbols)
 
 for char in range(1, nr_numbers + 1):
-  password_list += random.choice(numbers)
+  password_list += rng.choice(numbers)
 
 print(password_list)
-random.shuffle(password_list)
+rng.shuffle(password_list)
 print(password_list)
 
 password = ""

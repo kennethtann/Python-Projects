@@ -1,6 +1,10 @@
 from tkinter import *
 from tkinter import messagebox
 import random
+
+# SystemRandom draws from the operating system's secure random source,
+# which is what passwords need (the default generator is predictable).
+rng = random.SystemRandom()
 import pyperclip
 
 
@@ -11,16 +15,16 @@ def genpass():
     numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
     symbols = ['!', '#', '$', '%', '&', '(', ')', '*', '+']
 
-    nr_letters = random.randint(8, 10)
-    nr_symbols = random.randint(2, 4)
-    nr_numbers = random.randint(2, 4)
+    nr_letters = rng.randint(8, 10)
+    nr_symbols = rng.randint(2, 4)
+    nr_numbers = rng.randint(2, 4)
 
-    passwordletters = [random.choice(letters) for _ in range(nr_letters)]
-    passwordsymbols = [random.choice(symbols) for _ in range(nr_symbols)]
-    passwordnumbers = [random.choice(numbers) for _ in range(nr_numbers)]
+    passwordletters = [rng.choice(letters) for _ in range(nr_letters)]
+    passwordsymbols = [rng.choice(symbols) for _ in range(nr_symbols)]
+    passwordnumbers = [rng.choice(numbers) for _ in range(nr_numbers)]
 
     password_list = passwordletters + passwordsymbols + passwordnumbers
-    random.shuffle(password_list)
+    rng.shuffle(password_list)
 
     password = "".join(password_list)
 
