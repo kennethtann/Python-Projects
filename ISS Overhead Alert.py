@@ -1,12 +1,17 @@
+import os
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
 import smtplib
 import time
 
-MY_EMAIL = "___YOUR_EMAIL_HERE____"
-MY_PASSWORD = "___YOUR_PASSWORD_HERE___"
-MY_LAT =  # Your latitude
-MY_LONG = # Your longitude
+# Settings come from environment variables, so no passwords live in the code:
+#   export MY_EMAIL=you@example.com MY_PASSWORD=your-app-password SMTP_HOST=smtp.gmail.com
+#   export MY_LAT=1.35 MY_LONG=103.82
+MY_EMAIL = os.environ.get("MY_EMAIL", "")
+MY_PASSWORD = os.environ.get("MY_PASSWORD", "")
+SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
+MY_LAT = float(os.environ.get("MY_LAT", "1.3521"))     # default: Singapore
+MY_LONG = float(os.environ.get("MY_LONG", "103.8198"))
 
 
 def is_iss_overhead():
@@ -18,8 +23,7 @@ def is_iss_overhead():
     iss_longitude = float(data["iss_position"]["longitude"])
 
     #Your position is within +5 or -5 degrees of the iss position.
-    if MY_LAT-5 <= iss_latitude <= MY_LAT+5 and MY_LONG-5 <= iss_longitude <= MY_LONG+5:
-        return True
+    return MY_LAT-5 <= iss_latitude <= MY_LAT+5 and MY_LONG-5 <= iss_longitude <= MY_LONG+5
 
 
 def is_night():
@@ -34,22 +38,24 @@ def is_night():
     sunrise = int(data["results"]["sunrise"].split("T")[1].split(":")[0])
     sunset = int(data["results"]["sunset"].split("T")[1].split(":")[0])
 
-    time_now = datetime.now().hour
+    # The API gives sunrise/sunset in UTC, so compare against the UTC hour too.
+    time_now = datetime.now(timezone.utc).hour
 
-    if time_now >= sunset or time_now <= sunrise:
-        return True
+    if sunrise < sunset:
+        return time_now >= sunset or time_now <= sunrise
+    return sunset <= time_now <= sunrise   # night spans midnight UTC
 
 
 while True:
     time.sleep(60)
     if is_iss_overhead() and is_night():
-        connection = smtplib.SMTP("__YOUR_SMTP_ADDRESS_HERE___")
-        connection.starttls()
-        connection.login(MY_EMAIL, MY_PASSWORD)
-        connection.sendmail(
-            from_addr=MY_EMAIL,
-            to_addrs=MY_EMAIL,
-            msg="Subject:Look Up👆\n\nThe ISS is above you in the sky."
-        )
+        with smtplib.SMTP(SMTP_HOST) as connection:
+            connection.starttls()
+            connection.login(MY_EMAIL, MY_PASSWORD)
+            connection.sendmail(
+                from_addr=MY_EMAIL,
+                to_addrs=MY_EMAIL,
+                msg="Subject:Look Up\n\nThe ISS is above you in the sky.".encode("utf-8")
+            )
 
 
