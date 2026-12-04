@@ -1,9 +1,12 @@
+import os
 import smtplib
 import datetime as dt
 import random
 
-my_email = "INSERT SENDER EMAIL HERE"
-password = "INSERT SENDER EMAIL PASS HERE (APP PASS)"
+# Set these before running (no passwords in the code):
+#   export MY_EMAIL=you@gmail.com MY_PASSWORD=your-app-password
+my_email = os.environ.get("MY_EMAIL", "")
+password = os.environ.get("MY_PASSWORD", "")
 
 now = dt.datetime.now()
 weekday = now.weekday()
