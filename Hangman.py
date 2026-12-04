@@ -101,8 +101,6 @@ lives = 6
 
 print(logo)
 
-#Testing code
-print(f'Pssst, the solution is {chosen_word}.')
 
 #Create blanks
 display = []
@@ -110,11 +108,14 @@ for _ in range(word_length):
     display += "_"
   
 
+guessed = set()
 while not end_of_game:
     guess = input("Guess a letter: ").lower()
 
-    if guess in display:
+    if guess in guessed:
       print(f"You've already guessed {guess}")
+      continue
+    guessed.add(guess)
 
     #Check guessed letter
     for position in range(word_length):
