@@ -40,7 +40,7 @@ def vending():
   if choice == 'latte' or choice == 'cappuccino' or choice == 'espresso':
     drink = MENU[choice]
     ingredients = drink["ingredients"]
-    if resources["water"] > ingredients["water"] and resources["milk"] > ingredients["milk"] and resources["coffee"] > ingredients["coffee"]:
+    if resources["water"] >= ingredients["water"] and resources["milk"] >= ingredients["milk"] and resources["coffee"] >= ingredients["coffee"]:
       cash = float(input("Insert cash: $"))
       revenue += cash
       while cash < drink["cost"]:
@@ -53,7 +53,7 @@ def vending():
         else:
           print(f"${cash} refunded.")
           revenue -= cash
-          gameover = True
+          return  # back to the menu for the next order
       if cash > drink["cost"]:
         change = cash - drink["cost"]
         revenue -= change
