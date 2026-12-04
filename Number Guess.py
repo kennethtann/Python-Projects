@@ -20,7 +20,7 @@ _  /|  / / /_/ // /_/ /_  / / / / /  /_/ /  __/  /        / /_/ / / /_/ //  __/(
 def guess():
   gameover = False
   print(art)
-  difficulty = input("Welcome to the NumberGuess!\nGuess a number between 1 and 100.\nChoose a difficulty. Type 'easy' or 'hard'. ")
+  difficulty = input("Welcome to the NumberGuess!\nGuess a number between 1 and 100.\nChoose a difficulty. Type 'easy' or 'hard'. ").strip().lower()
   
   number = random.randint(1, 100)
   
@@ -31,7 +31,11 @@ def guess():
     
   while not gameover:
     print(f"You have {x} attempts to guess the number.")
-    guess = int(input("Make a guess: "))
+    try:
+      guess = int(input("Make a guess: "))
+    except ValueError:
+      print("Please type a whole number.")
+      continue
     
     if guess == number:
       print("Awesome! You got it :)")
