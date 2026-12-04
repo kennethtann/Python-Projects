@@ -25,8 +25,8 @@ A collection of small Python projects I built while learning: games, tools, GUI 
 
 | Project | What it does |
 |---|---|
-| `Password Manager.py` | Generates and saves passwords to a text file |
-| `Password Manager (JSON).py` | Same, stored as JSON with search |
+| `Password Manager.py` | Generates passwords and saves them to `data.txt` |
+| `Password Manager (JSON).py` | Same idea, saving to `data.json` instead |
 | `Flash Card Project/` | French–English flash cards that remember the words you still need to learn |
 | `Quiz App/` | True/false trivia quiz |
 
