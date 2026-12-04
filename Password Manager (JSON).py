@@ -25,6 +25,7 @@ def genpass():
 
     password = "".join(password_list)
 
+    passwordentry.delete(0, END)  # replace any previous password instead of appending to it
     passwordentry.insert(0, password)
     pyperclip.copy(password)
     messagebox.showinfo(title="Password Generated!", message="Password has been copied to clipboard.")
