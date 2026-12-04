@@ -48,26 +48,35 @@ operations = {
   "/": divide
 }
 
+def ask_number(prompt):
+  while True:
+    try:
+      return float(input(prompt))
+    except ValueError:
+      print("That's not a number, try again.")
+
+
 def calculator():
-  print(logo)
+  while True:
+    print(logo)
+    num1 = ask_number("What's the first number?: ")
+    for symbol in operations:
+      print(symbol)
+    while True:
+      operation_symbol = input("Pick an operation: ").strip().replace("x", "*")
+      if operation_symbol not in operations:
+        print("Please pick one of: + - * /")
+        continue
+      num2 = ask_number("What's the next number?: ")
+      while operation_symbol == "/" and num2 == 0:
+        num2 = ask_number("You can't divide by zero. Pick another number: ")
+      answer = operations[operation_symbol](num1, num2)
+      print(f"{num1} {operation_symbol} {num2} = {answer}")
+      if input(f"Type 'y' to continue calculating with {answer}, or type 'n' to start a new calculation: ") == 'y':
+        num1 = answer
+      else:
+        clear()
+        break
 
-  num1 = float(input("What's the first number?: "))
-  for symbol in operations:
-    print(symbol)
-  should_continue = True
- 
-  while should_continue:
-    operation_symbol = input("Pick an operation: ")
-    num2 = float(input("What's the next number?: "))
-    calculation_function = operations[operation_symbol]
-    answer = calculation_function(num1, num2)
-    print(f"{num1} {operation_symbol} {num2} = {answer}")
-
-    if input(f"Type 'y' to continue calculating with {answer}, or type 'n' to start a new calculation: ") == 'y':
-      num1 = answer
-    else:
-      should_continue = False
-      clear()
-      calculator()
 
 calculator()
