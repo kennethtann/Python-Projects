@@ -6,12 +6,12 @@ def caesar(start_text, shift_amount, cipher_direction):
     shift_amount *= -1
   for char in start_text:
 
-    if char not in alphabet:
+    lower = char.lower()
+    if lower not in alphabet:
       end_text += char
     else:
-      position = alphabet.index(char)
-      new_position = position + shift_amount
-      end_text += alphabet[new_position]
+      new_char = alphabet[(alphabet.index(lower) + shift_amount) % 26]
+      end_text += new_char.upper() if char.isupper() else new_char
     
   print(f"Here's the {cipher_direction}d result: {end_text}")
   
@@ -38,8 +38,11 @@ print(logo)
 
 goagain = True
 while goagain:
-  direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n")
-  text = input("Type your message:\n").lower()
+  direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n").strip().lower()
+  if direction not in ("encode", "decode"):
+    print("Please type 'encode' or 'decode'.")
+    continue
+  text = input("Type your message:\n")
   shift = int(input("Type the shift number:\n"))
   
   
