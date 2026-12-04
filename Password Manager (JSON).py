@@ -56,21 +56,32 @@ def save():
             try:
                 with open("data.json", "r") as datafile:
                     data = json.load(datafile)
+            except (FileNotFoundError, json.JSONDecodeError):
+                data = {}  # first save, or an empty/damaged file
+            data.update(newdata)
+            with open("data.json", "w") as datafile:
+                json.dump(data, datafile, indent=4)
+            websiteentry.delete(0, END)
+            passwordentry.delete(0, END)
+            emailentry.delete(0, END)
 
-            except FileNotFoundError:
-                with open("data.json", "w") as datafile:
-                    json.dump(newdata, datafile, indent=4)
 
-            else:
-                data.update(newdata)
-
-                with open("data.json", "w") as datafile:
-                    json.dump(data, datafile, indent=4)
-
-            finally:
-                websiteentry.delete(0, END)
-                passwordentry.delete(0, END)
-                emailentry.delete(0, END)
+# ---------------------------- FIND PASSWORD ------------------------------- #
+def find_password():
+    website = websiteentry.get()
+    try:
+        with open("data.json", "r") as datafile:
+            data = json.load(datafile)
+    except (FileNotFoundError, json.JSONDecodeError):
+        messagebox.showinfo(title="Nothing saved", message="No passwords have been saved yet.")
+        return
+    if website in data:
+        email = data[website]["email"]
+        password = data[website]["password"]
+        pyperclip.copy(password)
+        messagebox.showinfo(title=website, message=f"Email: {email}\nPassword: {password}\n\n(Password copied to clipboard.)")
+    else:
+        messagebox.showinfo(title="Not found", message=f"No details saved for {website}.")
 
 # ---------------------------- UI SETUP ------------------------------- #
 
@@ -89,8 +100,8 @@ passwordlabel = Label(text="Password")
 passwordlabel.grid(row=3, column=0)
 
 #Entries
-websiteentry = Entry(width=35)
-websiteentry.grid(row=1, column=1, columnspan=2)
+websiteentry = Entry(width=25)
+websiteentry.grid(row=1, column=1)
 websiteentry.focus()
 emailentry = Entry(width=35)
 emailentry.grid(row=2, column=1, columnspan=2)
@@ -99,6 +110,8 @@ passwordentry.grid(row=3, column=1)
 
 
 #Buttons
+searchbutton = Button(text="Search", width=10, command=find_password)
+searchbutton.grid(row=1, column=2)
 genpassbutton = Button(text="Generate", command=genpass)
 genpassbutton.grid(row=3, column=2)
 addbutton = Button(text="Add", width=35, command=save)
