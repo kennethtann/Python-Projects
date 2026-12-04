@@ -42,8 +42,8 @@ The email projects need your own sender address and an app password filled in wh
 
 ## Running
 
-Most scripts run with `python "<file>.py"`. Some games import `replit` (for clearing the screen) and the GUI apps use `tkinter`, `pandas` and `pyperclip`:
+Most scripts run with `python "<file>.py"`. The GUI apps use `tkinter` (included with Python), and a few projects need extra packages:
 
 ```bash
-pip install replit pandas pyperclip requests
+pip install -r requirements.txt
 ```
