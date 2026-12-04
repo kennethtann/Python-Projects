@@ -1,16 +1,18 @@
-#To run and test the code you need to update 4 places:
-# 1. Change MY_EMAIL/MY_PASSWORD to your own details.
-# 2. Go to your email provider and make it allow less secure apps.
-# 3. Update the SMTP ADDRESS to match your email provider.
-# 4. Update birthdays.csv to contain today's month and day.
+# To run and test the code:
+# 1. Set your details as environment variables (no passwords in the code):
+#      export MY_EMAIL=you@example.com MY_PASSWORD=your-app-password SMTP_HOST=smtp.gmail.com
+# 2. Use an app password from your email provider (Gmail: Google Account > Security > App passwords).
+# 3. Update birthdays.csv to contain today's month and day.
 
+import os
 from datetime import datetime
 import pandas
 import random
 import smtplib
 
-my_email = "YOUR EMAIL"
-my_password = "YOUR PASSWORD"
+my_email = os.environ.get("MY_EMAIL", "")
+my_password = os.environ.get("MY_PASSWORD", "")
+smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
 
 today = datetime.now()
 today_tuple = (today.month, today.day)
@@ -24,7 +26,7 @@ if today_tuple in birthdays_dict:
         contents = letter_file.read()
         contents = contents.replace("[NAME]", birthday_person["name"])
 
-    with smtplib.SMTP("YOUR EMAIL PROVIDER SMTP SERVER ADDRESS") as connection:
+    with smtplib.SMTP(smtp_host) as connection:
         connection.starttls()
         connection.login(my_email, my_password)
         connection.sendmail(
